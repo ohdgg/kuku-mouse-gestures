@@ -48,11 +48,31 @@ jobs:
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           "$hash  $name.zip" | Out-File "dist/$name.zip.sha256" -Encoding ascii
 
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: kuku-mouse-gestures-windows-x64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+
+      # Релиз можно создать на сайте GitHub (тогда файлы добавятся к нему)
+      # или отправить тег командой git (тогда релиз будет создан здесь).
       - name: Publish release
         if: github.ref_type == 'tag'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          $tag = $env:GITHUB_REF_NAME
+          $title = "Kuku Mouse Gestures $($tag.TrimStart('v'))"
           $files = Get-ChildItem dist -File | ForEach-Object FullName
-          gh release create $env:GITHUB_REF_NAME $files --verify-tag --title "Kuku Mouse Gestures $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file .github/release-notes.md
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $files --clobber
+            if ($LASTEXITCODE -ne 0) { throw "Cannot upload release files" }
+            gh release edit $tag --title $title --notes-file .github/release-notes.md
+          } else {
+            gh release create $tag $files --verify-tag --title $title --notes-file .github/release-notes.md
+          }
