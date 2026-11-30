@@ -1,0 +1,58 @@
+# Проверяет и собирает программу на Windows; для тега vX.Y.Z публикует релиз.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write # нужно только для публикации релиза
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $version = (cargo metadata --no-deps --format-version 1 | ConvertFrom-Json).packages[0].version
+          if ($env:GITHUB_REF_TYPE -eq "tag" -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match version $version in Cargo.toml"
+          }
+          $name = "kuku-mouse-gestures-$version-windows-x64"
+          New-Item -ItemType Directory -Force "dist/$name/docs", "dist/$name/assets" | Out-Null
+          Copy-Item target/release/kuku-mouse-gestures.exe, LICENSE, README.md, README.ru.md, CHANGELOG.md "dist/$name/"
+          Copy-Item docs/*.md "dist/$name/docs/"
+          Copy-Item assets/icon.png "dist/$name/assets/"
+          Compress-Archive -Path "dist/$name/*" -DestinationPath "dist/$name.zip"
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Out-File "dist/$name.zip.sha256" -Encoding ascii
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem dist -File | ForEach-Object FullName
+          gh release create $env:GITHUB_REF_NAME $files --verify-tag --title "Kuku Mouse Gestures $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file .github/release-notes.md

@@ -1,0 +1,48 @@
+# Kuku Mouse Gestures settings. After editing, choose "Reload settings" in the tray icon menu.
+#
+# gesture = action
+# Directions: U (up), D (down), L (left), R (right)
+#
+# If "back" and "forward" do not work in some program,
+# replace them with alt+left and alt+right.
+
+U  = keys ctrl+home     # scroll to the top
+D  = keys ctrl+end      # scroll to the bottom
+L  = keys browserback      # back
+R  = keys browserforward   # forward
+DR = keys ctrl+w        # close tab
+UR = keys ctrl+t        # new tab
+RU = keys ctrl+n        # new window
+
+# Exclusions: programs where gestures are disabled.
+# Remove the # before a line or add your own.
+
+# --- Graphics ---
+# exclude = Photoshop.exe
+# exclude = Illustrator.exe
+# exclude = CorelDRW.exe
+# exclude = krita.exe
+# exclude = gimp*.exe
+# exclude = CLIPStudioPaint.exe
+
+# --- 3D and CAD ---
+# exclude = blender.exe
+# exclude = 3dsmax.exe
+# exclude = maya.exe
+# exclude = acad.exe
+
+# --- Video ---
+# exclude = Adobe Premiere Pro.exe
+# exclude = AfterFX.exe
+# exclude = Resolve.exe
+
+# --- Music ---
+# exclude = FL64.exe
+# exclude = Ableton Live*.exe
+# exclude = Cubase*.exe
+# exclude = reaper.exe
+
+# --- Remote desktop and virtual machines ---
+# exclude = mstsc.exe
+# exclude = VirtualBoxVM.exe
+# exclude = vmware.exe

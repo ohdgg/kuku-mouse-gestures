@@ -1,0 +1,48 @@
+# Kuku Mouse Gestures: настройки. После изменения выберите в меню значка «Перечитать настройки».
+#
+# жест = действие
+# Направления: U (вверх), D (вниз), L (влево), R (вправо)
+#
+# Если в какой-то программе «назад» и «вперёд» не работают,
+# замените их на alt+left и alt+right.
+
+U  = keys ctrl+home     # в самый верх
+D  = keys ctrl+end      # в самый низ
+L  = keys browserback      # назад
+R  = keys browserforward   # вперёд
+DR = keys ctrl+w        # закрыть вкладку
+UR = keys ctrl+t        # новая вкладка
+RU = keys ctrl+n        # новое окно
+
+# Исключения: программы, в которых жесты не работают.
+# Уберите # перед нужной строкой или добавьте свою.
+
+# --- Графика ---
+# exclude = Photoshop.exe
+# exclude = Illustrator.exe
+# exclude = CorelDRW.exe
+# exclude = krita.exe
+# exclude = gimp*.exe
+# exclude = CLIPStudioPaint.exe
+
+# --- 3D и CAD ---
+# exclude = blender.exe
+# exclude = 3dsmax.exe
+# exclude = maya.exe
+# exclude = acad.exe
+
+# --- Видео ---
+# exclude = Adobe Premiere Pro.exe
+# exclude = AfterFX.exe
+# exclude = Resolve.exe
+
+# --- Музыка ---
+# exclude = FL64.exe
+# exclude = Ableton Live*.exe
+# exclude = Cubase*.exe
+# exclude = reaper.exe
+
+# --- Удалённый доступ и виртуальные машины ---
+# exclude = mstsc.exe
+# exclude = VirtualBoxVM.exe
+# exclude = vmware.exe
